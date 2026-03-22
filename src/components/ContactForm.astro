@@ -1,0 +1,152 @@
+---
+---
+
+<section id="contact" class="section border-t border-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="reveal">
+      <p class="font-mono text-accent text-sm mb-2">07. contact</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Get In Touch</h2>
+      <p class="text-muted max-w-lg mb-12">
+        Interested in working together, have a security question, or just want to connect?
+        Drop a message and I'll get back to you.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Form -->
+      <form
+        id="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        class="space-y-4 reveal"
+      >
+        <!-- Web3Forms access key — replace with your own key from web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+        <input type="hidden" name="subject" value="New message from nijisha.dev" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+        <div>
+          <label for="name" class="block text-sm text-muted mb-1 font-mono">name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            placeholder="Your name"
+            class="w-full bg-bg-card border border-border rounded-lg px-4 py-3 text-text text-sm
+                   focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm text-muted mb-1 font-mono">email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="you@example.com"
+            class="w-full bg-bg-card border border-border rounded-lg px-4 py-3 text-text text-sm
+                   focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm text-muted mb-1 font-mono">message</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows="5"
+            placeholder="What's on your mind?"
+            class="w-full bg-bg-card border border-border rounded-lg px-4 py-3 text-text text-sm
+                   focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full py-3 bg-accent text-bg font-semibold rounded-lg hover:bg-accent-dim
+                 transition-colors duration-200 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          Send Message
+        </button>
+
+        <p id="form-status" class="text-sm text-center hidden"></p>
+      </form>
+
+      <!-- Links -->
+      <div class="space-y-6 reveal">
+        <p class="text-muted leading-relaxed text-sm">
+          You can also find me on these platforms:
+        </p>
+
+        <div class="space-y-4">
+          {[
+            {
+              platform: 'LinkedIn',
+              handle: '/in/nijisha',
+              href: 'https://www.linkedin.com/in/nijisha',
+              desc: '2K+ followers · Career updates & posts',
+            },
+            {
+              platform: 'GitHub',
+              handle: 'github.com/nijisha',
+              href: 'https://github.com/nijisha',
+              desc: 'Open source tools & projects',
+            },
+          ].map(({ platform, handle, href, desc }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start gap-4 p-4 bg-bg-card border border-border rounded-xl card-hover block"
+            >
+              <div>
+                <p class="text-white font-medium text-sm">{platform}</p>
+                <p class="text-accent text-xs font-mono">{handle}</p>
+                <p class="text-muted text-xs mt-1">{desc}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const status = document.getElementById('form-status') as HTMLElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    const data = new FormData(form);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const json = await res.json();
+      if (json.success) {
+        status.textContent = "✓ Message sent! I'll get back to you soon.";
+        status.className = 'text-sm text-center text-accent';
+        form.reset();
+      } else {
+        throw new Error(json.message);
+      }
+    } catch {
+      status.textContent = '✗ Something went wrong. Please try again or email me directly.';
+      status.className = 'text-sm text-center text-red-400';
+    } finally {
+      status.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    }
+  });
+</script>

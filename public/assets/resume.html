@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nijisha Shibin — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10pt; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #1a1a2e;
+      background: #f0f0f0;
+      line-height: 1.5;
+    }
+
+    /* ── Page wrapper ───────────────────────────────── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ── Sidebar ────────────────────────────────────── */
+    .sidebar {
+      background: #0f1724;
+      color: #d4dbe8;
+      padding: 32px 20px;
+    }
+
+    .sidebar-name {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .sidebar-title {
+      font-size: 8.5pt;
+      color: #00e88f;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+    .sidebar-section-title {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #00e88f;
+      border-bottom: 1px solid #1f2e3d;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 8pt;
+      color: #b0bec5;
+    }
+    .contact-item .icon {
+      color: #00e88f;
+      flex-shrink: 0;
+      width: 12px;
+      text-align: center;
+      margin-top: 1px;
+    }
+    .contact-item a {
+      color: #b0bec5;
+      text-decoration: none;
+    }
+    .contact-item a:hover { color: #00e88f; }
+
+    /* Skills */
+    .skill-group { margin-bottom: 10px; }
+    .skill-group-name {
+      font-size: 7.5pt;
+      color: #90a4ae;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .skill-tag {
+      font-size: 7pt;
+      background: #1a2a3a;
+      color: #b0c4de;
+      border-radius: 3px;
+      padding: 2px 6px;
+      border: 1px solid #263748;
+    }
+
+    /* Certifications in sidebar */
+    .cert-item {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1a2a3a;
+    }
+    .cert-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .cert-name {
+      font-size: 7.5pt;
+      color: #d4dbe8;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .cert-issuer {
+      font-size: 7pt;
+      color: #607d8b;
+      margin-top: 1px;
+    }
+    .cert-date {
+      font-size: 6.5pt;
+      color: #00e88f;
+      margin-top: 2px;
+    }
+
+    /* Education in sidebar */
+    .edu-item { margin-bottom: 12px; }
+    .edu-degree {
+      font-size: 8pt;
+      color: #d4dbe8;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .edu-school {
+      font-size: 7.5pt;
+      color: #90a4ae;
+      margin-top: 2px;
+    }
+    .edu-year {
+      font-size: 7pt;
+      color: #00e88f;
+      margin-top: 1px;
+    }
+    .edu-note {
+      font-size: 6.5pt;
+      color: #546e7a;
+      margin-top: 3px;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    /* PhD highlight card in sidebar */
+    .edu-item.phd {
+      background: linear-gradient(135deg, #0d2137 0%, #0a1a2e 100%);
+      border: 1px solid #00e88f;
+      border-radius: 6px;
+      padding: 10px 10px 8px 10px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-item.phd::before {
+      content: 'PhD';
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 6pt;
+      font-weight: 700;
+      color: #00e88f;
+      background: rgba(0,232,143,0.12);
+      border: 1px solid rgba(0,232,143,0.3);
+      border-radius: 3px;
+      padding: 1px 5px;
+      letter-spacing: 0.05em;
+    }
+    .edu-item.phd .edu-degree {
+      color: #ffffff;
+      font-size: 8.5pt;
+      padding-right: 28px;
+    }
+    .edu-item.phd .edu-school {
+      color: #7fb3c8;
+    }
+    .edu-item.phd .edu-note {
+      color: #7ea8b8;
+      font-size: 7pt;
+    }
+
+    /* PhD callout in main content */
+    .phd-callout {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #f0fff8 0%, #e8f8ff 100%);
+      border: 1px solid #00c97a;
+      border-left: 4px solid #00e88f;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+    .phd-callout-icon {
+      font-size: 20pt;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .phd-callout-body {}
+    .phd-callout-label {
+      font-size: 6.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #00897b;
+      margin-bottom: 2px;
+    }
+    .phd-callout-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f1724;
+      margin-bottom: 3px;
+    }
+    .phd-callout-meta {
+      font-size: 7.5pt;
+      color: #455a64;
+      margin-bottom: 4px;
+    }
+    .phd-callout-thesis {
+      font-size: 7.5pt;
+      color: #546e7a;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .phd-callout-thesis strong {
+      color: #00897b;
+      font-style: normal;
+    }
+
+    /* ── Main content ───────────────────────────────── */
+    .main {
+      padding: 32px 26px 28px 26px;
+    }
+
+    /* Summary */
+    .summary-text {
+      font-size: 8.5pt;
+      color: #37474f;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #e8f5e9;
+    }
+
+    /* Section */
+    .section { margin-bottom: 20px; }
+    .section-title {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0f1724;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, #00e88f, transparent);
+      border-radius: 2px;
+    }
+
+    /* Job entries */
+    .job { margin-bottom: 16px; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2px;
+      gap: 8px;
+    }
+    .job-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f1724;
+    }
+    .job-period {
+      font-size: 7.5pt;
+      color: #00b371;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .job-company {
+      font-size: 8.5pt;
+      color: #1565c0;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Sub-section within a job */
+    .job-sub {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #455a64;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 6px 0 3px 0;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.bullets li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 8pt;
+      color: #37474f;
+      line-height: 1.55;
+      margin-bottom: 2px;
+    }
+    ul.bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #00e88f;
+      font-size: 7pt;
+      top: 2px;
+    }
+
+    /* ── Print styles ───────────────────────────────── */
+    @media print {
+      body { background: white; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+      }
+      @page { margin: 0; size: A4; }
+    }
+
+    /* ── Responsive (screen only) ───────────────────── */
+    @media screen and (max-width: 800px) {
+      body { background: white; }
+      .page {
+        width: 100%;
+        grid-template-columns: 1fr;
+        margin: 0;
+        box-shadow: none;
+      }
+      .sidebar { order: -1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar">
+    <h1 class="sidebar-name">Nijisha<br>Shibin</h1>
+    <p class="sidebar-title">Engineering Manager<br>Cybersecurity &amp; DevOps</p>
+
+    <!-- Contact -->
+    <div class="sidebar-section">
+      <h2 class="sidebar-section-title">Contact</h2>
+      <div class="contact-item">
+        <span class="icon">📞</span>
+        <span>+91 94496 04323</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">✉</span>
+        <a href="mailto:nijisha@gmail.com">nijisha@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="icon">🔗</span>
+        <a href="https://linkedin.com/in/nijisha" target="_blank">linkedin.com/in/nijisha</a>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <span>Bengaluru, Karnataka, India</span>
+      </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="sidebar-section">
+      <h2 class="sidebar-section-title">Technical Skills</h2>
+
+      <div class="skill-group">
+        <p class="skill-group-name">Cybersecurity</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Penetration Testing</span>
+          <span class="skill-tag">Web &amp; API PT</span>
+          <span class="skill-tag">SAST / DAST</span>
+          <span class="skill-tag">SCA</span>
+          <span class="skill-tag">AppSec</span>
+          <span class="skill-tag">Vulnerability Mgmt</span>
+          <span class="skill-tag">Cyber Forensics</span>
+          <span class="skill-tag">Bug Bounty</span>
+          <span class="skill-tag">Threat Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-name">Cloud &amp; DevOps</p>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Vault</span>
+          <span class="skill-tag">Helm</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-name">DevSecOps</p>
+        <div class="skill-tags">
+          <span class="skill-tag">DevSecOps</span>
+          <span class="skill-tag">IaC Security</span>
+          <span class="skill-tag">Policy as Code</span>
+          <span class="skill-tag">SCP Automation</span>
+          <span class="skill-tag">SBOM</span>
+          <span class="skill-tag">Secret Scanning</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-name">Monitoring &amp; Observability</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">ELK Stack</span>
+          <span class="skill-tag">SonarQube</span>
+          <span class="skill-tag">Grafana</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-name">Languages &amp; Tools</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Shell / Bash</span>
+          <span class="skill-tag">Core Java</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">FinOps</span>
+          <span class="skill-tag">AI Security</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="sidebar-section">
+      <h2 class="sidebar-section-title">Certifications</h2>
+
+      <div class="cert-item">
+        <p class="cert-name">Certified AppSec Practitioner v2 (CAP-V2.01)</p>
+        <p class="cert-issuer">The SecOps Group</p>
+        <p class="cert-date">Dec 2024</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">Certified AppSec Pentester (CAPEN)</p>
+        <p class="cert-issuer">The SecOps Group</p>
+        <p class="cert-date">2024</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">Certified Penetration Tester</p>
+        <p class="cert-issuer">INE Security</p>
+        <p class="cert-date">Nov 2024</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">Web Application Penetration Tester</p>
+        <p class="cert-issuer">INE Security</p>
+        <p class="cert-date">Jan 2026</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">Certified Kubernetes App Developer (CKAD)</p>
+        <p class="cert-issuer">The Linux Foundation</p>
+        <p class="cert-date">Oct 2021</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">AWS Certified DevOps Engineer – Professional</p>
+        <p class="cert-issuer">Amazon Web Services</p>
+        <p class="cert-date">Dec 2019</p>
+      </div>
+      <div class="cert-item">
+        <p class="cert-name">AWS Certified Developer – Associate</p>
+        <p class="cert-issuer">Amazon Web Services</p>
+        <p class="cert-date">Oct 2015</p>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="sidebar-section">
+      <h2 class="sidebar-section-title">Education</h2>
+      <div class="edu-item phd">
+        <p class="edu-degree">Artificial Intelligence</p>
+        <p class="edu-school">Venkateshwara Open University</p>
+        <p class="edu-year">2019 – 2024</p>
+        <p class="edu-note">Thesis: AI Approaches to Manage Urban Water Resources for Long-Term Environmental Planning</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree">Master of Computer Applications (MCA)</p>
+        <p class="edu-school">TKM College of Engineering, Kerala University</p>
+        <p class="edu-year">2008 – 2011</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree">BSc Mathematics</p>
+        <p class="edu-school">Mary Matha Arts &amp; Science College, Kannur University</p>
+        <p class="edu-year">2005 – 2008</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main class="main">
+
+    <!-- Summary -->
+    <p class="summary-text">
+      Results-driven Engineering Manager with <strong>14+ years of experience</strong> in
+      Cybersecurity, DevOps, Cloud Computing (AWS), Site Reliability Engineering, and
+      Infrastructure Design. Proven track record leading DevSecOps and Application Security
+      programs at enterprise scale — conducting penetration testing, managing SAST/DAST/SCA
+      pipelines, and embedding security across the SDLC. AWS Certified DevOps Engineer
+      (Professional), CKAD-certified, and holder of multiple industry AppSec credentials.
+      Adept at cloud cost optimization (FinOps), CI/CD automation, and building security-first
+      engineering cultures.
+    </p>
+
+    <!-- PhD Callout -->
+    <div class="phd-callout">
+      <div class="phd-callout-icon">🎓</div>
+      <div class="phd-callout-body">
+        <p class="phd-callout-label">Doctoral Degree</p>
+        <p class="phd-callout-title">PhD in Artificial Intelligence</p>
+        <p class="phd-callout-meta">Venkateshwara Open University &nbsp;·&nbsp; 2019 – 2024</p>
+        <p class="phd-callout-thesis">
+          <strong>Thesis:</strong> "A Study on the Artificial Intelligence Approaches to Manage Urban Water Resources for Long-Term Environmental Planning" — applying ML models to real-world environmental resource management, directly informing AI-driven security analytics work.
+        </p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <!-- Caterpillar -->
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Engineering Manager — Cybersecurity &amp; DevOps</span>
+          <span class="job-period">Apr 2022 – Present</span>
+        </div>
+        <p class="job-company">Caterpillar Inc. · Bengaluru, India</p>
+
+        <p class="job-sub">Application Security &amp; Penetration Testing</p>
+        <ul class="bullets">
+          <li>Conduct manual penetration testing (Web PT, API PT) to identify and mitigate vulnerabilities across enterprise applications.</li>
+          <li>Manage Software Composition Analysis (SCA), SAST, and DAST programs — reducing open critical vulnerabilities by driving structured Defect Management workflows.</li>
+          <li>Analyze Bug Bounty reports to enhance internal penetration testing strategies and improve detection coverage.</li>
+          <li>Oversee cyber forensic activities including root cause analysis of security incidents and communication of findings to development teams.</li>
+          <li>Lead security awareness programs for developers through workshops, threat modeling sessions, and targeted engagement initiatives.</li>
+        </ul>
+
+        <p class="job-sub">DevOps &amp; Platform Engineering</p>
+        <ul class="bullets">
+          <li>Configure and maintain CI/CD pipelines integrating automated security gates (SAST, secret scanning, dependency checks) without impeding delivery velocity.</li>
+          <li>Manage infrastructure configuration and maintenance across cloud environments, ensuring reliability and scalability.</li>
+          <li>Provide FinOps support — driving cost optimization through resource right-sizing, reserved instance planning, and automated policy enforcement.</li>
+        </ul>
+      </div>
+
+      <!-- Airbus -->
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Cloud Site Reliability Engineer (SRE)</span>
+          <span class="job-period">Feb 2019 – Apr 2022</span>
+        </div>
+        <p class="job-company">Airbus India · Bengaluru, India</p>
+
+        <p class="job-sub">Site Reliability &amp; Cloud Operations</p>
+        <ul class="bullets">
+          <li>Provided end-to-end SRE support for applications and cloud infrastructure — provisioning resources, defining policies, and maintaining SLOs.</li>
+          <li>Implemented Policy as Code (PaC) and Infrastructure as Code (IaC) best practices; automated SCP (Service Control Policy) enforcement reducing manual overhead significantly.</li>
+          <li>Designed and developed AWS resource compliance policies for development teams, ensuring consistent security posture across accounts.</li>
+          <li>Optimized cloud costs through strategic automation and workload scheduling, achieving measurable reduction in monthly AWS spend.</li>
+          <li>Implemented CI/CD pipelines to improve deployment efficiency and reliability across environments.</li>
+        </ul>
+
+        <p class="job-sub">Agile &amp; Team Leadership</p>
+        <ul class="bullets">
+          <li>Served as Scrum Master, facilitating agile ceremonies and unblocking teams for on-time project delivery.</li>
+          <li>Organised and managed internal Hackathons to drive innovation and cross-team collaboration.</li>
+        </ul>
+      </div>
+
+      <!-- Harman -->
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Lead DevOps Engineer</span>
+          <span class="job-period">Nov 2016 – Feb 2019</span>
+        </div>
+        <p class="job-company">Harman Connected Services · Bengaluru, India</p>
+        <ul class="bullets">
+          <li>Designed, built, and maintained an AWS-based DevOps platform from scratch — covering CI/CD, container orchestration, and infrastructure automation.</li>
+          <li>Led end-to-end release management and drove application containerization initiatives, improving deployment consistency and portability.</li>
+          <li>Developed a Slack bot for automated environment provisioning and developer self-service, reducing operational toil.</li>
+          <li>Monitored applications for high availability (HA) and system reliability; researched and introduced new DevOps tooling into the platform.</li>
+          <li>Led and mentored a DevOps team, fostering collaboration and best practices adoption across the engineering organisation.</li>
+        </ul>
+      </div>
+
+      <!-- Mindtree -->
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Senior Engineer</span>
+          <span class="job-period">Nov 2011 – Mar 2016</span>
+        </div>
+        <p class="job-company">Mindtree Ltd · Bengaluru, India</p>
+        <ul class="bullets">
+          <li>Led cloud migration from on-premises infrastructure, establishing DevOps pipelines that reduced deployment cycle times significantly.</li>
+          <li>Researched, evaluated, and implemented cloud technologies and DevOps best practices across multiple client engagements.</li>
+          <li>Developed, deployed, and managed cloud-based applications ensuring reliability and security at scale.</li>
+          <li>Mentored junior engineers on cloud technologies and DevOps methodologies, building team capability.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Key Achievements -->
+    <section class="section">
+      <h2 class="section-title">Key Strengths</h2>
+      <ul class="bullets">
+        <li><strong>Security Leadership:</strong> 7 active industry certifications spanning AppSec, penetration testing, Kubernetes, and AWS — demonstrating sustained commitment to professional excellence.</li>
+        <li><strong>Full-Stack DevSecOps:</strong> Unique combination of deep hands-on security expertise (manual pen testing, SAST/DAST) with strong cloud and DevOps engineering background.</li>
+        <li><strong>Enterprise Scale:</strong> 14+ years across Caterpillar, Airbus, and Harman — delivering security and reliability programs in regulated, high-stakes environments.</li>
+        <li><strong>AI &amp; Research:</strong> PhD in Artificial Intelligence; actively integrating AI-driven security analytics into modern security operations workflows.</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogPostCard from '@/components/BlogPostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout
+  title="Blog — Nijisha ShibiN"
+  description="Articles on application security, DevSecOps, cloud infrastructure, and Kubernetes."
+>
+  <div class="pt-28 pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="font-mono text-accent text-sm mb-2">blog</p>
+      <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4">Blog</h1>
+      <p class="text-muted max-w-xl mb-12">
+        Thoughts on application security, DevSecOps, cloud infrastructure, and engineering leadership.
+      </p>
+
+      {allTags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-10">
+          {allTags.map((tag) => (
+            <span class="text-xs font-mono px-2 py-1 rounded border border-border text-muted hover:border-accent/50 hover:text-accent transition-colors cursor-default">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {posts.length > 0 ? (
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((post) => (
+            <BlogPostCard
+              title={post.data.title}
+              description={post.data.description}
+              date={post.data.date}
+              slug={post.slug}
+              tags={post.data.tags}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20">
+          <p class="text-muted font-mono text-sm">No posts yet. First article coming soon.</p>
+        </div>
+      )}
+    </div>
+  </div>
+</BaseLayout>

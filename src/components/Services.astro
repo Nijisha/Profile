@@ -1,0 +1,76 @@
+---
+const services = [
+  {
+    icon: '🛡️',
+    title: 'Application Security',
+    description:
+      'End-to-end AppSec programs: threat modeling, SAST/DAST integration, penetration testing, and secure code review. Certified AppSec Practitioner (CAP v2) and Penetration Tester.',
+    highlights: ['Penetration Testing', 'SAST / DAST', 'Threat Modeling', 'Secure Code Review'],
+  },
+  {
+    icon: '⚙️',
+    title: 'DevSecOps',
+    description:
+      'Security-first CI/CD pipelines that integrate automated security gates without slowing delivery. Shift-left security practices that empower developers to own their own security posture.',
+    highlights: ['CI/CD Security Gates', 'Shift-Left Security', 'Policy as Code', 'Secret Scanning'],
+  },
+  {
+    icon: '☁️',
+    title: 'Cloud Infrastructure',
+    description:
+      'AWS-certified cloud architecture and operations. Kubernetes cluster management (CKAD), container security hardening, and cloud security posture management.',
+    highlights: ['AWS Architecture', 'Kubernetes (CKAD)', 'Container Security', 'IaC Security'],
+  },
+  {
+    icon: '🔗',
+    title: 'Supply Chain Security',
+    description:
+      'Software supply chain risk assessment and mitigation: dependency scanning, SBOM generation, signed builds, and third-party component governance.',
+    highlights: ['SBOM Generation', 'Dependency Scanning', 'Signed Builds', 'OSS Governance'],
+  },
+  {
+    icon: '🔍',
+    title: 'Web App Pen Testing',
+    description:
+      'OWASP Top 10 assessments, API security testing, authentication and authorization bypass testing. Certified Web Application Penetration Tester (INE).',
+    highlights: ['OWASP Top 10', 'API Security', 'Auth Testing', 'Vulnerability Reports'],
+  },
+  {
+    icon: '📋',
+    title: 'Security Leadership',
+    description:
+      'Engineering leadership bridging security and development teams. Security roadmap definition, risk prioritization, and building security culture within engineering organizations.',
+    highlights: ['Security Roadmaps', 'Risk Management', 'Team Mentoring', 'Security Culture'],
+  },
+];
+---
+
+<section id="services" class="section border-t border-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="reveal">
+      <p class="font-mono text-accent text-sm mb-2">03. services</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">What I Do</h2>
+      <p class="text-muted max-w-xl mb-12">
+        Areas where I can help your organization build more securely and ship with confidence.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map(({ icon, title, description, highlights }) => (
+        <div class="bg-bg-card border border-border rounded-xl p-6 card-hover reveal">
+          <div class="text-3xl mb-4">{icon}</div>
+          <h3 class="text-white font-semibold text-lg mb-3">{title}</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4">{description}</p>
+          <ul class="space-y-1">
+            {highlights.map((item) => (
+              <li class="flex items-center gap-2 text-xs text-text/70">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,93 @@
+---
+interface Props {
+  preview?: boolean; // show only first 4 for home page
+}
+const { preview = false } = Astro.props;
+
+const certs = [
+  {
+    name: 'Certified AppSec Practitioner v2 (CAP-V2.01)',
+    issuer: 'The SecOps Group',
+    date: 'Dec 2024',
+    emoji: '🛡️',
+    color: 'accent',
+  },
+  {
+    name: 'Certified Penetration Tester',
+    issuer: 'INE Security',
+    date: 'Nov 2024',
+    emoji: '🔐',
+    color: 'accent',
+  },
+  {
+    name: 'Web Application Penetration Tester',
+    issuer: 'INE Security',
+    date: 'Jan 2026',
+    emoji: '🌐',
+    color: 'accent',
+  },
+  {
+    name: 'Certified AppSec Pentester (CAPEN)',
+    issuer: 'The SecOps Group',
+    date: '2024',
+    emoji: '🔒',
+    color: 'accent',
+  },
+  {
+    name: 'CKA/CKAD — Certified Kubernetes App Developer',
+    issuer: 'The Linux Foundation',
+    date: 'Oct 2021',
+    emoji: '⎈',
+    color: 'blue',
+  },
+  {
+    name: 'AWS Certified DevOps Engineer – Professional',
+    issuer: 'Amazon Web Services',
+    date: 'Dec 2019',
+    emoji: '☁️',
+    color: 'orange',
+  },
+  {
+    name: 'AWS Certified Developer – Associate',
+    issuer: 'Amazon Web Services',
+    date: 'Oct 2015',
+    emoji: '☁️',
+    color: 'orange',
+  },
+];
+
+const displayed = preview ? certs.slice(0, 4) : certs;
+---
+
+<section id="certifications" class="section border-t border-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="reveal">
+      <p class="font-mono text-accent text-sm mb-2">05. certifications</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-12">Certifications</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      {displayed.map(({ name, issuer, date, emoji }) => (
+        <div class="bg-bg-card border border-border rounded-xl p-5 card-hover reveal flex flex-col gap-3">
+          <div class="text-2xl">{emoji}</div>
+          <div>
+            <p class="text-white text-sm font-semibold leading-snug">{name}</p>
+            <p class="text-muted text-xs mt-1">{issuer}</p>
+          </div>
+          <p class="text-accent/70 text-xs font-mono mt-auto">{date}</p>
+        </div>
+      ))}
+    </div>
+
+    {preview && (
+      <div class="mt-8 text-center reveal">
+        <a
+          href="/certifications"
+          class="inline-flex items-center gap-2 text-accent hover:text-accent-dim transition-colors font-mono text-sm"
+        >
+          View all {certs.length} certifications →
+        </a>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+const year = new Date().getFullYear();
+
+const social = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nijisha', icon: 'simple-icons:linkedin' },
+  { label: 'GitHub',   href: 'https://github.com/nijisha',          icon: 'simple-icons:github' },
+];
+---
+
+<footer class="border-t border-border mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-muted text-sm font-mono">
+      © {year} Nijisha ShibiN. Built with <span class="text-accent">Astro</span>.
+    </p>
+    <div class="flex items-center gap-4">
+      {social.map(({ label, href }) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          class="text-muted hover:text-accent transition-colors text-sm"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>
